@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/TheSimisLogo.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <title>The Simis Portal | Sims Portal</title>
+</head>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    // Cole aqui suas credenciais do Firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyAIvCwmmt1b5aiR-ICVLpri1tGNkHT9N2I",
+  authDomain: "teste-6c903.firebaseapp.com",
+  databaseURL: "https://teste-6c903-default-rtdb.firebaseio.com",
+  projectId: "teste-6c903",
+  storageBucket: "teste-6c903.firebasestorage.app",
+  messagingSenderId: "533175479741",
+  appId: "1:533175479741:web:8ab72892f6f5b0adbe76d4"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    
+    document.addEventListener("DOMContentLoaded", function() {
+        const Bitext = document.querySelector("#BlicliografiaText");
+        const Img = document.querySelector("#ImgFotoPerfil");
+        const UserText = document.querySelector("#YourName");
+        const ImageICO = document.querySelector("#FotoICO");
+
+        const P1text = document.querySelector("#P1text");
+        const P1S1text = document.querySelector("#P1S1text");
+        const P1S2text = document.querySelector("#P1S2text");
+        const P1S3text = document.querySelector("#P1S3text");
+
+        const P2text = document.querySelector("#P2text");
+        const P2S1text = document.querySelector("#P2S1text");
+        const P2S2text = document.querySelector("#P2S2text");
+        const P2S3text = document.querySelector("#P2S3text");
+
+        const P3text = document.querySelector("#P3text");
+        const P3S1text = document.querySelector("#P3S1text");
+        const P3S2text = document.querySelector("#P3S2text");
+        const P3S3text = document.querySelector("#P3S3text");
+
+
+
+        // Pega o usuário atual
+        const usuarioAtual = localStorage.getItem("UsuarioLocal");
+        const usuarioRef = ref(db, usuarioAtual);
+
+        onValue(usuarioRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+
+            // Atualiza status e bibliografia
+            Bitext.innerHTML = data.Paginas.Criar1.TextoApresetação || "";
+            UserText.innerHTML = data.Paginas.Criar1.Titulo ;
+
+            P1text.innerHTML = data.Paginas.Criar1.P1
+            P1S1text.innerHTML = data.Paginas.Criar1.P1S1
+            P1S2text.innerHTML = data.Paginas.Criar1.P1S2
+            P1S3text.innerHTML = data.Paginas.Criar1.P1S3
+
+            P2text.innerHTML = data.Paginas.Criar1.P2
+            P2S1text.innerHTML = data.Paginas.Criar1.P2S1
+            P2S2text.innerHTML = data.Paginas.Criar1.P2S2
+            P2S3text.innerHTML = data.Paginas.Criar1.P2S3
+
+            P3text.innerHTML = data.Paginas.Criar1.P3
+            P3S1text.innerHTML = data.Paginas.Criar1.P3S1
+            P3S2text.innerHTML = data.Paginas.Criar1.P3S2
+            P3S3text.innerHTML = data.Paginas.Criar1.P3S3
+
+
+        const usuarioPerm = localStorage.getItem("UsuarioLocalPerm");
+        const ICO = document.getElementById("VidICO");
+
+        let fotoExiste = false;
+        let carregamentoConcluido = false;
+
+        // Caminho do usuário que está sendo visualizado
+        const fotoRef = ref(db, `${usuarioAtual}/Paginas/Criar1/FotoURL`);
+
+        // Carrega a imagem automaticamente
+        onValue(fotoRef, (snapshot) => {
+
+            carregamentoConcluido = true;
+            fotoExiste = snapshot.exists();
+
+            if (fotoExiste) {
+                const FotoICO = snapshot.val();
+
+                console.log("FotoICO encontrada:", FotoICO);
+
+                // Coloca a imagem no HTML
+                ICO.src = FotoICO;
+
+                // Verifica se a imagem carregou
+                ICO.onload = function() {
+                    console.log("Imagem carregada com sucesso!");
+                };
+
+                ICO.onerror = function() {
+                    console.error("Erro ao carregar imagem:", FotoICO);
+                };
+
+            } else {
+                console.log("FotoICO não existe no Firebase.");
+                ICO.src = "img/Adicionar.png";
+            }
+
+        }, (erro) => {
+            console.error("Erro ao consultar Firebase:", erro);
+        }, { onlyOnce: true });
+
+// Função executada ao clicar na imagem
+window.Criar1 = function() {
+
+    if (!carregamentoConcluido) {
+        alert("Aguarde o carregamento da página!");
+        return;
+    }
+
+    if (!fotoExiste) {
+
+        if (usuarioAtual === usuarioPerm) {
+            window.location.href = "CriarPortal.html";
+        } else {
+            alert("Você não pode criar páginas de outras pessoas!");
+        }
+
+    } else {
+        console.log("Essa página já possui FotoICO!");
+    }
+};
+    })
+    })
+
+
+    // Função para enviar text
+</script>
+<script>
+    function verificarPosse() {
+        if (localStorage.getItem("UsuarioLocal") == localStorage.getItem("UsuarioLocalPerm")) {
+            window.location.href = "SimEditor.html"
+        } else {
+            alert("Vc não alterar coisas nas paginas de outras pessoas")
+        }
+    }
+</script>
+<style>
+    body {
+        text-align: center;
+    }
+</style>
+<body>
+    <div class="Cabesalho">
+        <div class="LadoALado1">
+            <img onclick="window.location.href='index.html'" class="imglogo" src="img/TheSimisLogo.jpg">
+            <img onclick="window.location.href='Sim.html'" class="imglogo" src="img/Conta.png">
+            <button class="imglogo" onclick="verificarPosse()">Modo Editor</button>
+        </div>
+    </div>
+    <div class="LadoALado">
+    <img src="img/Adicionar.png" class="imgCatalogo" onclick="Criar1()" id="VidICO" alt="">   
+        <div class="DivComFundo">
+            <h1 id="YourName" class="Cursive"></h1>
+            <h1 class="Cursive">Descrição</h1>
+            <p class="CursiveP" id="BlicliografiaText">Coloque aqui a sua bibliografia no modo editor</p>
+        </div>
+    </div>
+    <h2 class="Cursive">Passo1</h2>
+    <div class="DivComFundo">
+        <p class="CursiveP" id="P1text"></p>
+        <h3 class="Cursive">Subpassos</h3>
+        <p class="CursiveP" id="P1S1text"></p>
+        <p class="CursiveP" id="P1S2text"></p>
+        <p class="CursiveP" id="P1S3text"></p>
+    </div>
+        <div class="DivComFundo">
+        <p class="CursiveP" id="P2text"></p>
+        <h3 class="Cursive">Subpassos</h3>
+        <p class="CursiveP" id="P2S1text"></p>
+        <p class="CursiveP" id="P2S2text"></p>
+        <p class="CursiveP" id="P2S3text"></p>
+    </div>
+    <div class="DivComFundo">
+        <p class="CursiveP" id="P3text"></p>
+        <h3 class="Cursive">Subpassos</h3>
+        <p class="CursiveP" id="P3S1text"></p>
+        <p class="CursiveP" id="P3S2text"></p>
+        <p class="CursiveP" id="P3S3text"></p>
+    </div>
+</body>
+</html>

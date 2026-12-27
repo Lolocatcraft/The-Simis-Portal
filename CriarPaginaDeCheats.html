@@ -61,22 +61,145 @@ const firebaseConfig = {
                 }
             });
         }
-        window.Criar3 = function() {
+        window.CriarP1 = function() {
             const nome = document.getElementById("textoInput").value;
             const nome2 = document.getElementById("DescriçãoInput").value;
+            const p1 = document.getElementById("Passo1Input").value;
+            const p1s1 = document.getElementById("P1S1").value;
+            const p1s2 = document.getElementById("P1S2").value;
+            const p1s3 = document.getElementById("P1S3").value;
             update(usuarioRef, {
                 Paginas: {
                     Criar1: {
                         Tipo: "PaginaDeCheats",
                         Titulo: nome,
-                        TextoApresetação: nome2
+                        TextoApresetação: nome2,
+                        Passos: {
+                           P1: p1,
+                           P1S1: p1s1,
+                           P1S2: p1s2,
+                           P1S3: p1s3
+                        }
                     }
                 }
             });
         }
         
      });
-});
+     window.CriarP2 = function() {
+            const nome = document.getElementById("textoInput").value;
+            const nome2 = document.getElementById("DescriçãoInput").value;
+            const p1 = document.getElementById("Passo1Input").value;
+            const p1s1 = document.getElementById("P1S1").value;
+            const p1s2 = document.getElementById("P1S2").value;
+            const p1s3 = document.getElementById("P1S3").value;
+            const p2 = document.getElementById("P2").value;
+            const p2s1 = document.getElementById("P2S1").value;
+            const p2s2 = document.getElementById("P2S2").value;
+            const p2s3 = document.getElementById("P2S3").value;
+            update(usuarioRef, {
+                Paginas: {
+                    Criar1: {
+                        Tipo: "PaginaDeCheats",
+                        Titulo: nome,
+                        TextoApresetação: nome2,
+                        Passos: {
+                           P1: p1,
+                           P1S1: p1s1,
+                           P1S2: p1s2,
+                           P1S3: p1s3,
+                           P2: p2,
+                           P2S1: p2s1,
+                           P2S2: p2s2,
+                           P2S3: p2s3
+                        }
+                    }
+                }
+            });
+        }
+     window.CriarP3 = function() {
+            const nome = document.getElementById("textoInput").value;
+            const nome2 = document.getElementById("DescriçãoInput").value;
+            const p1 = document.getElementById("Passo1Input").value;
+            const p1s1 = document.getElementById("P1S1").value;
+            const p1s2 = document.getElementById("P1S2").value;
+            const p1s3 = document.getElementById("P1S3").value;
+            const p2 = document.getElementById("P2").value;
+            const p2s1 = document.getElementById("P2S1").value;
+            const p2s2 = document.getElementById("P2S2").value;
+            const p2s3 = document.getElementById("P2S3").value;
+            const p3 = document.getElementById("P3").value;
+            const p3s1 = document.getElementById("P3S1").value;
+            const p3s2 = document.getElementById("P3S2").value;
+            const p3s3 = document.getElementById("P3S3").value;
+            update(usuarioRef, {
+                Paginas: {
+                    Criar1: {
+                        Tipo: "PaginaDeCheats",
+                        Titulo: nome,
+                        TextoApresetação: nome2,
+                        Passos: {
+                           P1: p1,
+                           P1S1: p1s1,
+                           P1S2: p1s2,
+                           P1S3: p1s3,
+                           P2: p2,
+                           P2S1: p2s1,
+                           P2S2: p2s2,
+                           P2S3: p2s3,
+                           P3: p3,
+                           P3S1: p3s1,
+                           P3S2: p3s2,
+                           P3S3: p3s3,
+                        }
+                    }
+                }
+            });
+        }
+        
+     window.FotoICO = function() {
+            const nome = document.getElementById("textoInput").value;
+            const nome2 = document.getElementById("DescriçãoInput").value;
+            const p1 = document.getElementById("Passo1Input").value;
+            const p1s1 = document.getElementById("P1S1").value;
+            const p1s2 = document.getElementById("P1S2").value;
+            const p1s3 = document.getElementById("P1S3").value;
+            const p2 = document.getElementById("P2").value;
+            const p2s1 = document.getElementById("P2S1").value;
+            const p2s2 = document.getElementById("P2S2").value;
+            const p2s3 = document.getElementById("P2S3").value;
+            const p3 = document.getElementById("P3").value;
+            const p3s1 = document.getElementById("P3S1").value;
+            const p3s2 = document.getElementById("P3S2").value;
+            const p3s3 = document.getElementById("P3S3").value;
+            const FotoICO = document.getElementById("FotoURL").value;
+            update(usuarioRef, {
+                Paginas: {
+                    Criar1: {
+                        Tipo: "PaginaDeCheats",
+                        Titulo: nome,
+                        TextoApresetação: nome2,
+                        P1: p1,
+                        P1S1: p1s1,
+                        P1S2: p1s2,
+                        P1S3: p1s3,
+                        P2: p2,
+                        P2S1: p2s1,
+                        P2S2: p2s2,
+                        P2S3: p2s3,
+                        P3: p3,
+                        P3S1: p3s1,
+                        P3S2: p3s2,
+                        P3S3: p3s3,
+                        FotoURL: FotoICO
+                    }
+                }
+            });
+            window.location.href = "PaginaDeCheats.html"
+        }
+        
+     });
+
 
     // Função para enviar text
 </script>
@@ -113,83 +236,57 @@ const firebaseConfig = {
 
     <h2 class="Cursive">Passo 2</h2>
     <p class="CursiveP">Agora vc ira colocar a descrição do seu cheat</p>
-    <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Descrição">
+    <textarea class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Descrição"></textarea>
     <button class="CursiveP" onclick="Criar2()">Confirmar Descrição</button>
 
     <h2 class="Cursive">Passo 3</h2>
     <p class="CursiveP">Agora vc ira colocar o passo a passo para as pessoas fazer o seu cheat <br> coloque os passos abaixo</p>
-    
+ 
     <div class="CursiveP">
         <h3 class="Cursive">Passo1</h3>
-        <input class="CursiveInput1" type="text" id="Passo1Input" placeholder="Passo 1">
+        <textarea class="CursiveInput1" type="text" id="Passo1Input" placeholder="Passo 1"></textarea>
         <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3">
-        <button onclick="Criar3()" class="CursiveP">Confirmar</button>
+        <input class="CursiveP" type="text" id="P1S1" placeholder="Subpasso 1"> 
+        <input class="CursiveP" type="text" id="P1S2" placeholder="Subapsso 2"> 
+        <input class="CursiveP" type="text" id="P1S3" placeholder="Subpasso 3">
+        <button onclick="CriarP1()" class="CursiveP">Confirmar</button>
 
         <h3 class="Cursive">Passo2</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 2">
+        <textarea class="CursiveInput1" type="text" id="P2" placeholder="Passo 2"></textarea>
         <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
+        <input class="CursiveP" type="text" id="P2S1" placeholder="Subpasso 1"> 
+        <input class="CursiveP" type="text" id="P2S2" placeholder="Subapsso 2"> 
+        <input class="CursiveP" type="text" id="P2S3" placeholder="Subpasso 3">
+        <button onclick="CriarP2()" class="CursiveP">Confirmar</button>
 
         <h3 class="Cursive">Passo3</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 3">
+        <textarea class="CursiveInput1" type="text" id="P3" placeholder="Passo 3"></textarea>
         <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
+        <input class="CursiveP" type="text" id="P3S1" placeholder="Subpasso 1"> 
+        <input class="CursiveP" type="text" id="P3S2" placeholder="Subapsso 2"> 
+        <input class="CursiveP" type="text" id="P3S3" placeholder="Subpasso 3">
+        <button onclick="CriarP3()" class="CursiveP">Confirmar</button>
+        </div>
 
-        <h3 class="Cursive">Passo4</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 4">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
-
-        <h3 class="Cursive">Passo5</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 5">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
-
-        <h3 class="Cursive">Passo6</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 6">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
-
-        <h3 class="Cursive">Passo7</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 6">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
-
-        <h3 class="Cursive">Passo8</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 8">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
-
-        <h3 class="Cursive">Passo9</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 9">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3">
-
-        <h3 class="Cursive">Passo10</h3>
-        <input class="CursiveInput1" type="text" id="DescriçãoInput" placeholder="Passo 10">
-        <h4 class="Cursive">Subpassos(opcional)</h4>
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 1"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subapsso 2"> 
-        <input class="CursiveP" type="text" id="textoInput" placeholder="Subpasso 3"> 
-    </div>
+        <div class="CursiveP">
+            <h1 class="Cursive">Personalização</h1>
+            <h3 class="Cursive">Coloque URL da capa da sua pagina</h3>
+            <input class="CursiveP" type="text" id="FotoURL" placeholder="URL">
+            <button onclick="FotoICO()" class="CursiveP">Confirmar</button>
+            <div>
+                <p class="Cursive">
+                    Abra uma nova aba no seu navegador <br>
+                    Procure por sites de compartilhamento de fotos por exemplo: Pinterest, Postimagens(recomendado) <br>
+                    Via Pinterest <br>
+                    Poste a foto no Pinterest que vc vai usar ou pegue uma pronta <br>
+                    Clique com o botão direito/Clique e segure no celular <br>
+                    Clique em abrir imagem em outra aba e cole o link <br>
+                    Pelo Postimagens <br>
+                    No site clique em enviar no fundo da pagina <br>
+                    Depois clique em selecione as imagens e faça o uploud <br>
+                    Agora copie o link ou o Link direto e cole aqui
+                </p>
+            </div>
+        </div>
 </body>
 </html>

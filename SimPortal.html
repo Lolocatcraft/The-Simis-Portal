@@ -29,7 +29,9 @@ const firebaseConfig = {
         const Bitext = document.querySelector("#BlicliografiaText");
         const StatusText = document.querySelector("#Status");
         const Img = document.querySelector("#ImgFotoPerfil");
-        const UserText = document.querySelector("#YourName")
+        const UserText = document.querySelector("#YourName");
+        const ImageICO = document.querySelector("#FotoICO");
+
 
         // Pega o usuário atual
         const usuarioAtual = localStorage.getItem("UsuarioLocal");
@@ -69,20 +71,71 @@ const firebaseConfig = {
         if (skins[data.Skin]) {
             Img.src = skins[data.Skin];
         }
-        window.Criar1 = function() {
-            update(usuarioRef, {
-            Paginas: {
-                Criar1: {
-                    Tipo: "",
-                    Titulo: "",
-                    TextoApresetação: ""
-                }
+        const usuarioPerm = localStorage.getItem("UsuarioLocalPerm");
+        const ICO = document.getElementById("VidICO");
+
+        let fotoExiste = false;
+        let carregamentoConcluido = false;
+
+        // Caminho do usuário que está sendo visualizado
+        const fotoRef = ref(db, `${usuarioAtual}/Paginas/Criar1/FotoURL`);
+
+        // Carrega a imagem automaticamente
+        onValue(fotoRef, (snapshot) => {
+
+            carregamentoConcluido = true;
+            fotoExiste = snapshot.exists();
+
+            if (fotoExiste) {
+                const FotoICO = snapshot.val();
+
+                console.log("FotoICO encontrada:", FotoICO);
+
+                // Coloca a imagem no HTML
+                ICO.src = FotoICO;
+
+                // Verifica se a imagem carregou
+                ICO.onload = function() {
+                    console.log("Imagem carregada com sucesso!");
+                };
+
+                ICO.onerror = function() {
+                    console.error("Erro ao carregar imagem:", FotoICO);
+                };
+
+            } else {
+                console.log("FotoICO não existe no Firebase.");
+                ICO.src = "img/Adicionar.png";
             }
-        })
-            window.location.href = "CriarPortal.html"
+
+        }, (erro) => {
+            console.error("Erro ao consultar Firebase:", erro);
+        }, { onlyOnce: true });
+
+// Função executada ao clicar na imagem
+window.Criar1 = function() {
+
+    if (!carregamentoConcluido) {
+        alert("Aguarde o carregamento da página!");
+        return;
+    }
+
+    if (!fotoExiste) {
+
+        if (usuarioAtual === usuarioPerm) {
+            window.location.href = "CriarPortal.html";
+        } else {
+            alert("Você não pode criar páginas de outras pessoas!");
         }
-     });
-});
+
+    } else {
+        console.log("Essa página já possui FotoICO!");
+        window.location.href = "PaginaDeCheats.html"
+    }
+};
+    })
+    })
+
 
     // Função para enviar text
 </script>
@@ -120,10 +173,7 @@ const firebaseConfig = {
     </div>
     <div class="DivComFundo">
         <div class="LadoALado">
-            <video onclick="Criar1()" src="vÍDEOS/Share.webm" autoplay loop class="imgCatalogo"></video>
-            <video src="vÍDEOS/Share.webm" autoplay loop class="imgCatalogo"></video>
-            <video src="vÍDEOS/Share.webm" autoplay loop class="imgCatalogo"></video>
-            <video src="vÍDEOS/Share.webm" autoplay loop class="imgCatalogo"></video>
+            <img src="img/Adicionar.png" class="imgCatalogo" onclick="Criar1()" id="VidICO" alt="">
         </div>
     </div>
 </body>

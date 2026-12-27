@@ -37,7 +37,7 @@ const firebaseConfig = {
       for (const nome in dados) {
         const jogador = dados[nome];
 
-        if (i <= 5) {
+        if (i <= 6) {
           localStorage.setItem("Skin" + i, jogador.Skin);
           localStorage.setItem("Name" + i, jogador.Apelido);
           i++;
@@ -78,6 +78,7 @@ const firebaseConfig = {
         <img onclick="GoToSimis3()" class="imgPod" id="img3" src="" alt="Skin 3">
         <img onclick="GoToSimis4()" class="imgPod" id="img4" src="" alt="Skin 4">
         <img onclick="GoToSimis5()" class="imgPod" id="img5" src="" alt="Skin 5">
+        <img onclick="GoToSimis6()" class="imgPod" id="img6" src="" alt="Skin 6">
     </div>
     <h1 class="">Você Gostou</h1>
     <div class="LadoALado">
@@ -114,6 +115,11 @@ const firebaseConfig = {
         }
         function GoToSimis5() {
              const Nome = localStorage.getItem("Name5");
+            localStorage.setItem("UsuarioLocal", Nome);
+            window.location.href = "SimPortal.html"
+        } 
+        function GoToSimis6() {
+             const Nome = localStorage.getItem("Name6");
             localStorage.setItem("UsuarioLocal", Nome);
             window.location.href = "SimPortal.html"
         } 
@@ -166,6 +172,7 @@ const firebaseConfig = {
             const skin3 = localStorage.getItem("Skin3");
             const skin4 = localStorage.getItem("Skin4");
             const skin5 = localStorage.getItem("Skin5");
+            const skin6 = localStorage.getItem("Skin6");
 
             // Aplica nas imagens
             if (skin1 && skins[skin1]) {
@@ -180,8 +187,11 @@ const firebaseConfig = {
             if (skin4 && skins[skin4]) {
                 document.getElementById("img4").src = skins[skin4];
             }
-            if (skin4 && skins[skin5]) {
+            if (skin5 && skins[skin5]) {
                 document.getElementById("img5").src = skins[skin5];
+            }
+            if (skin6 && skins[skin6]) {
+                document.getElementById("img6").src = skins[skin6];
             }
         });
     </script>

@@ -74,7 +74,7 @@ body {
 
 .CursiveP {
     font-family: arial;
-    background-color: #0a0a0a48;
+    background-color: #fdfbfba8;
     font-size: 20px;
     margin-bottom: 30px;
     border-radius: 5px;
@@ -132,8 +132,9 @@ footer {
     font-family: arial;
     background-color: #0a0a0a48;
     font-size: 20px;
-    padding-bottom: 50px;
+    padding-bottom: 80px;
     border-radius: 5px;
+    resize: none;
 }
 
 .CursiveInput2 {
